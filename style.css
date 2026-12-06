@@ -1,27 +1,33 @@
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
 @import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css');
- 
+
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
- 
+
 :root {
-  --bg:           #0a0910;
-  --surface:      #110f1c;
-  --card:         #18152a;
-  --card-hover:   #1e1a33;
-  --purple:       #6D28D9;
-  --purple-mid:   #8B5CF6;
-  --purple-light: #C4B5FD;
-  --purple-dim:   #2E1A6B;
-  --purple-glow:  rgba(109,40,217,0.18);
-  --text:         #FAF7FF;
-  --muted:        #a99fc9;
-  --border:       #2E1A6B;
-  --radius:       12px;
-  --radius-lg:    18px;
+  /* Fonds : beige */
+  --bg: #F9E8D9;
+  --surface: #F3DCC7;
+  --card: #FFF7EF;
+  --card-hover: #FFFBF6;
+
+  /* Violets */
+  --purple: #6D28D9;
+  --purple-mid: #8B5CF6;
+  --purple-light: #5B21B6;   /* utilisé pour les textes violets : foncé pour rester lisible sur le beige */
+  --purple-dim: #EBDDFB;     /* teinte lavande pour badges, icônes sociales, avatars */
+  --purple-glow: rgba(109,40,217,0.18);
+
+  /* Textes et bordures */
+  --text: #1E1433;
+  --muted: #6B5A8A;
+  --border: #E2CBB6;
+
+  --radius: 12px;
+  --radius-lg: 18px;
 }
- 
+
 html { scroll-behavior: smooth; }
- 
+
 body {
   font-family: 'Inter', sans-serif;
   background: var(--bg);
@@ -29,9 +35,9 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
- 
+
 a { text-decoration: none; color: inherit; }
- 
+
 /* ── NAV ── */
 nav {
   position: sticky;
@@ -42,11 +48,11 @@ nav {
   justify-content: space-between;
   padding: 0 60px;
   height: 68px;
-  background: rgba(10,9,16,0.92);
+  background: rgba(249,232,217,0.92);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
 }
- 
+
 .nav-logo {
   font-family: 'Syne', sans-serif;
   font-size: 19px;
@@ -55,7 +61,7 @@ nav {
   color: var(--text);
 }
 .nav-logo span { color: var(--purple); }
- 
+
 .nav-links {
   display: flex;
   gap: 36px;
@@ -70,7 +76,7 @@ nav {
 }
 .nav-links a:hover,
 .nav-links a.active { color: var(--text); }
- 
+
 .nav-cta {
   background: var(--purple);
   color: #FAF7FF;
@@ -81,7 +87,7 @@ nav {
   transition: background 0.2s;
 }
 .nav-cta:hover { background: var(--purple-mid); }
- 
+
 /* ── HAMBURGER ── */
 .nav-hamburger {
   display: none;
@@ -104,14 +110,14 @@ nav {
 .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .nav-hamburger.open span:nth-child(2) { opacity: 0; }
 .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
- 
+
 /* ── MOBILE MENU ── */
 .nav-mobile {
   display: none;
   position: fixed;
   top: 68px;
   left: 0; right: 0;
-  background: rgba(10,9,16,0.98);
+  background: rgba(249,232,217,0.98);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
   padding: 24px 24px 32px;
@@ -140,7 +146,7 @@ nav {
   font-size: 15px;
   font-weight: 700;
 }
- 
+
 /* ── BUTTONS ── */
 .btn-primary {
   display: inline-block;
@@ -153,7 +159,7 @@ nav {
   transition: background 0.2s;
 }
 .btn-primary:hover { background: var(--purple-mid); }
- 
+
 .btn-ghost {
   display: inline-block;
   background: transparent;
@@ -166,7 +172,7 @@ nav {
   transition: border-color 0.2s;
 }
 .btn-ghost:hover { border-color: var(--purple); }
- 
+
 /* ── SECTION LABELS ── */
 .s-eyebrow {
   font-size: 11px;
@@ -191,7 +197,7 @@ nav {
   line-height: 1.75;
   max-width: 520px;
 }
- 
+
 /* ── PLAYER CARD (shared) ── */
 .pgrid {
   display: grid;
@@ -204,12 +210,13 @@ nav {
   border-radius: var(--radius-lg);
   padding: 28px 20px 22px;
   text-align: center;
-  transition: border-color 0.25s, transform 0.25s;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
   cursor: pointer;
 }
 .pcard:hover {
   border-color: var(--purple);
   transform: translateY(-3px);
+  box-shadow: 0 10px 28px var(--purple-glow);
 }
 .pcard-avatar {
   width: 72px;
@@ -267,7 +274,7 @@ nav {
   transition: background 0.2s;
 }
 .pcard-socials a:hover { background: var(--purple); color: #FAF7FF; }
- 
+
 /* ── FOOTER ── */
 footer {
   padding: 32px 60px;
@@ -285,7 +292,7 @@ footer {
 }
 .footer-logo span { color: var(--purple); }
 .footer-copy { font-size: 13px; color: var(--muted); }
- 
+
 /* ── RESPONSIVE ── */
 @media (max-width: 900px) {
   nav { padding: 0 20px; }
@@ -295,7 +302,6 @@ footer {
   .pgrid { grid-template-columns: repeat(2, 1fr); }
   footer { flex-direction: column; gap: 10px; text-align: center; padding: 24px; }
 }
- 
 @media (max-width: 480px) {
   .pgrid { grid-template-columns: 1fr 1fr; gap: 12px; }
 }
